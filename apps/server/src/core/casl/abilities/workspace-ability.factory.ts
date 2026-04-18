@@ -66,10 +66,6 @@ function buildWorkspaceMemberAbility() {
   const { can, build } = new AbilityBuilder<MongoAbility<IWorkspaceAbility>>(
     createMongoAbility,
   );
-  can(WorkspaceCaslAction.Read, WorkspaceCaslSubject.Settings);
-  can(WorkspaceCaslAction.Read, WorkspaceCaslSubject.Member);
-  can(WorkspaceCaslAction.Read, WorkspaceCaslSubject.Space);
-  can(WorkspaceCaslAction.Read, WorkspaceCaslSubject.Group);
   can(WorkspaceCaslAction.Manage, WorkspaceCaslSubject.Attachment);
   can(WorkspaceCaslAction.Create, WorkspaceCaslSubject.API);
 

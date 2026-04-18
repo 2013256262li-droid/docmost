@@ -78,8 +78,18 @@ const groupedData: DataGroup[] = [
   {
     heading: "Workspace",
     items: [
-      { label: "General", icon: IconSettings, path: "/settings/workspace" },
-      { label: "Members", icon: IconUsers, path: "/settings/members" },
+      {
+        label: "General",
+        icon: IconSettings,
+        path: "/settings/workspace",
+        role: "admin",
+      },
+      {
+        label: "Members",
+        icon: IconUsers,
+        path: "/settings/members",
+        role: "admin",
+      },
       {
         label: "Billing",
         icon: IconCoin,
@@ -94,14 +104,30 @@ const groupedData: DataGroup[] = [
         feature: Feature.SECURITY_SETTINGS,
         role: "admin",
       },
-      { label: "Groups", icon: IconUsersGroup, path: "/settings/groups" },
-      { label: "Spaces", icon: IconSpaces, path: "/settings/spaces" },
-      { label: "Public sharing", icon: IconWorld, path: "/settings/sharing" },
+      {
+        label: "Groups",
+        icon: IconUsersGroup,
+        path: "/settings/groups",
+        role: "admin",
+      },
+      {
+        label: "Spaces",
+        icon: IconSpaces,
+        path: "/settings/spaces",
+        role: "admin",
+      },
+      {
+        label: "Public sharing",
+        icon: IconWorld,
+        path: "/settings/sharing",
+        role: "admin",
+      },
       {
         label: "Verified pages",
         icon: IconShieldCheck,
         path: "/settings/verifications",
         feature: Feature.PAGE_VERIFICATION,
+        role: "admin",
       },
       {
         label: "API management",
@@ -133,6 +159,8 @@ const groupedData: DataGroup[] = [
         label: "License & Edition",
         icon: IconKey,
         path: "/settings/license",
+        role: "admin",
+        env: "selfhosted",
       },
     ],
   },
@@ -170,10 +198,6 @@ export default function SettingsSidebar() {
   };
 
   const menuItems = groupedData.map((group) => {
-    if (group.heading === "System" && (!isAdmin || isCloud())) {
-      return null;
-    }
-
     return (
       <div key={group.heading}>
         <Text c="dimmed" className={classes.linkHeader}>
