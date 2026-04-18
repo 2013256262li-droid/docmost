@@ -20,6 +20,7 @@ import { useDisclosure } from "@mantine/hooks";
 import { WorkspaceInviteForm } from "@/features/workspace/components/members/components/workspace-invite-form";
 import { CustomAvatar } from "@/components/ui/custom-avatar";
 import { AvatarIconType } from "@/features/attachments/types/attachment.types";
+import useUserRole from "@/hooks/use-user-role.tsx";
 
 const mainNavItems = [
   { label: "Home", icon: IconHome, path: "/home" },
@@ -29,6 +30,7 @@ const mainNavItems = [
 
 export default function GlobalSidebar() {
   const { t } = useTranslation();
+  const { isAdmin } = useUserRole();
   const location = useLocation();
   const [active, setActive] = useState(location.pathname);
   const [mobileSidebarOpened] = useAtom(mobileSidebarAtom);
@@ -119,17 +121,19 @@ export default function GlobalSidebar() {
       </ScrollArea>
 
       <div className={classes.bottomSection}>
-        <a
-          className={classes.link}
-          onClick={(e) => {
-            e.preventDefault();
-            openInvite();
-          }}
-          href="#"
-        >
-          <IconUserPlus className={classes.linkIcon} stroke={2} />
-          <span>{t("Invite People")}</span>
-        </a>
+        {isAdmin && (
+          <a
+            className={classes.link}
+            onClick={(e) => {
+              e.preventDefault();
+              openInvite();
+            }}
+            href="#"
+          >
+            <IconUserPlus className={classes.linkIcon} stroke={2} />
+            <span>{t("Invite People")}</span>
+          </a>
+        )}
         <Link
           className={classes.link}
           data-active={active.startsWith("/settings") || undefined}
