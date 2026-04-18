@@ -45,6 +45,7 @@ import TemplateEditor from "@/ee/template/pages/template-editor";
 import FavoritesPage from "@/pages/favorites/favorites-page";
 import AiChat from "@/ee/ai-chat/pages/ai-chat.tsx";
 import VerifyEmail from "@/ee/pages/verify-email.tsx";
+import ProtectedRoute from "@/components/common/protected-route.tsx";
 
 export default function App() {
   const { t } = useTranslation();
@@ -111,20 +112,122 @@ export default function App() {
               element={<AccountPreferences />}
             />
             <Route path={"account/api-keys"} element={<UserApiKeys />} />
-            <Route path={"workspace"} element={<WorkspaceSettings />} />
-            <Route path={"members"} element={<WorkspaceMembers />} />
-            <Route path={"api-keys"} element={<WorkspaceApiKeys />} />
-            <Route path={"groups"} element={<Groups />} />
-            <Route path={"groups/:groupId"} element={<GroupInfo />} />
-            <Route path={"spaces"} element={<Spaces />} />
-            <Route path={"sharing"} element={<Shares />} />
-            <Route path={"security"} element={<Security />} />
-            <Route path={"ai"} element={<AiSettings />} />
-            <Route path={"ai/mcp"} element={<AiSettings />} />
-            <Route path={"audit"} element={<AuditLogs />} />
-            <Route path={"verifications"} element={<VerifiedPages />} />
-            {!isCloud() && <Route path={"license"} element={<License />} />}
-            {isCloud() && <Route path={"billing"} element={<Billing />} />}
+            <Route
+              path={"workspace"}
+              element={
+                <ProtectedRoute>
+                  <WorkspaceSettings />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path={"members"}
+              element={
+                <ProtectedRoute>
+                  <WorkspaceMembers />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path={"api-keys"}
+              element={
+                <ProtectedRoute>
+                  <WorkspaceApiKeys />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path={"groups"}
+              element={
+                <ProtectedRoute>
+                  <Groups />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path={"groups/:groupId"}
+              element={
+                <ProtectedRoute>
+                  <GroupInfo />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path={"spaces"}
+              element={
+                <ProtectedRoute>
+                  <Spaces />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path={"sharing"}
+              element={
+                <ProtectedRoute>
+                  <Shares />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path={"security"}
+              element={
+                <ProtectedRoute>
+                  <Security />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path={"ai"}
+              element={
+                <ProtectedRoute>
+                  <AiSettings />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path={"ai/mcp"}
+              element={
+                <ProtectedRoute>
+                  <AiSettings />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path={"audit"}
+              element={
+                <ProtectedRoute requiredRole="owner">
+                  <AuditLogs />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path={"verifications"}
+              element={
+                <ProtectedRoute>
+                  <VerifiedPages />
+                </ProtectedRoute>
+              }
+            />
+            {!isCloud() && (
+              <Route
+                path={"license"}
+                element={
+                  <ProtectedRoute>
+                    <License />
+                  </ProtectedRoute>
+                }
+              />
+            )}
+            {isCloud() && (
+              <Route
+                path={"billing"}
+                element={
+                  <ProtectedRoute>
+                    <Billing />
+                  </ProtectedRoute>
+                }
+              />
+            )}
           </Route>
         </Route>
 
